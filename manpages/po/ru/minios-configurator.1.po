@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: minios-configurator 3.2.1\n"
-"POT-Creation-Date: 2026-09-22 20:55+0300\n"
-"PO-Revision-Date: 2026-09-22 17:58+0000\n"
+"POT-Creation-Date: 2026-09-25 17:56+0300\n"
+"PO-Revision-Date: 2026-09-25 14:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -97,14 +97,17 @@ msgid ""
 "Categories are directly selectable; this application is not a wizard. A "
 "fixed action bar reports unsaved changes and provides Discard changes, "
 "Review changes, and Save changes. Discarding requires confirmation.  Review "
-"output redacts passwords. Saved settings are applied by live-config on the "
-"next boot."
+"output redacts passwords. Saved settings are applied on the next boot: early "
+"storage policy by minios-boot and the remaining session settings by live-"
+"config."
 msgstr ""
-"Категории доступны для выбора напрямую; это приложение не является мастером. "
-"Фиксированная панель действий отображает несохранённые изменения и "
-"предоставляет действия Отменить изменения, Просмотреть изменения и Сохранить "
-"изменения. Для отмены требуется подтверждение. При просмотре вывод скрывает "
-"пароли. Сохранённые параметры применяются live-config при следующей загрузке."
+"Категории доступны для непосредственного выбора; это приложение не является "
+"мастером настройки. Фиксированная панель действий отображает несохранённые "
+"изменения и предоставляет команды B<Отменить изменения>, B<Просмотреть "
+"изменения> и B<Сохранить изменения>. Для отмены изменений требуется "
+"подтверждение. При просмотре вывода пароли скрываются. Сохранённые параметры "
+"применяются при следующей загрузке: политика раннего хранения задаётся "
+"minios-boot, а остальные параметры сессии применяются через live-config."
 
 #. type: Plain text
 #: en/minios-configurator.1:24
@@ -232,11 +235,12 @@ msgstr "B<Дополнительно>"
 #. type: Plain text
 #: en/minios-configurator.1:57
 msgid ""
-"Module mode, additional live-config command line, debug output, and boot-log "
-"export."
+"Module mode, additional live-config command line, debug output, boot-log "
+"export, and independent system-log, APT archive, and browser cache policies."
 msgstr ""
-"Режим модуля, дополнительные параметры командной строки live-config, вывод "
-"отладки и экспорт журнала загрузки."
+"Режим модуля, дополнительная командная строка live-config, отладочный вывод, "
+"экспорт журнала загрузки, а также независимые политики для системного "
+"журнала, архива APT и кэша браузера."
 
 #. type: SH
 #: en/minios-configurator.1:57
@@ -267,14 +271,30 @@ msgstr ""
 "relaxed, hardened или disabled. X11 и режимы блокировки экрана поддерживают "
 "relaxed или hardened. Булевы поля принимают true или false."
 
+#. type: Plain text
+#: en/minios-configurator.1:72
+msgid ""
+"B<LIVE_LOG_STORAGE>, B<LIVE_APT_CACHE>, and B<LIVE_BROWSER_CACHE> accept "
+"persistent or volatile. Volatile storage is used only with a healthy, "
+"durable perch session and a compatible initrd.  MiniOS boot diagnostics are "
+"retained separately. The browser policy covers standard native Linux cache "
+"paths; custom and sandboxed paths are not guaranteed."
+msgstr ""
+"B<LIVE_LOG_STORAGE>, B<LIVE_APT_CACHE> и B<LIVE_BROWSER_CACHE> принимают "
+"значения persistent или volatile. Volatile-хранилище используется только при "
+"исправной и надёжной сессии perch и совместимом initrd. MiniOS "
+"диагностические данные загрузки сохраняются отдельно. Политика браузера "
+"распространяется на стандартные нативные пути кэша Linux; для "
+"пользовательских и изолированных путей работоспособность не гарантируется."
+
 #. type: SH
-#: en/minios-configurator.1:66
+#: en/minios-configurator.1:72
 #, no-wrap
 msgid "VALIDATION"
 msgstr "ВАЛИДАЦИЯ"
 
 #. type: Plain text
-#: en/minios-configurator.1:72
+#: en/minios-configurator.1:78
 msgid ""
 "The application validates host and user names, installed UTF-8 locales, "
 "timezones, keyboard values, systemd units and SysV scripts, conflicting "
@@ -289,13 +309,13 @@ msgstr ""
 "безопасного пути внутри доступного для записи носителя MiniOS."
 
 #. type: SH
-#: en/minios-configurator.1:72
+#: en/minios-configurator.1:78
 #, no-wrap
 msgid "APPLICABILITY"
 msgstr "ПРИМЕНИМОСТЬ"
 
 #. type: Plain text
-#: en/minios-configurator.1:77
+#: en/minios-configurator.1:83
 msgid ""
 "Hostname, locale, timezone, services, keyboard, boot controls, user-media, "
 "and log export apply after reboot. Account creation, passwords, no-root "
@@ -308,39 +328,39 @@ msgstr ""
 "одноразовые настройки, используемые только при создании новой сессии."
 
 #. type: SH
-#: en/minios-configurator.1:77
+#: en/minios-configurator.1:83
 #, no-wrap
 msgid "FILES"
 msgstr "ФАЙЛЫ"
 
 #. type: Plain text
-#: en/minios-configurator.1:79
+#: en/minios-configurator.1:85
 msgid "I</etc/live/config.conf>"
 msgstr "I</etc/live/config.conf>"
 
 #. type: Plain text
-#: en/minios-configurator.1:81
+#: en/minios-configurator.1:87
 msgid "I</usr/share/applications/minios-configurator.desktop>"
 msgstr "I</usr/share/applications/minios-configurator.desktop>"
 
 #. type: Plain text
-#: en/minios-configurator.1:83
+#: en/minios-configurator.1:89
 msgid "I</usr/share/polkit-1/actions/org.minios.configurator.policy>"
 msgstr "I</usr/share/polkit-1/actions/org.minios.configurator.policy>"
 
 #. type: Plain text
-#: en/minios-configurator.1:85
+#: en/minios-configurator.1:91
 msgid "I</usr/lib/minios-configurator/>"
 msgstr "I</usr/lib/minios-configurator/>"
 
 #. type: SH
-#: en/minios-configurator.1:85
+#: en/minios-configurator.1:91
 #, no-wrap
 msgid "NOTES"
 msgstr "ПРИМЕЧАНИЯ"
 
 #. type: Plain text
-#: en/minios-configurator.1:91
+#: en/minios-configurator.1:97
 msgid ""
 "Only explicitly changed fields are saved. Atomic replacement preserves "
 "comments, ordering, unknown keys, ownership, permissions, and extended "
@@ -353,14 +373,14 @@ msgstr ""
 "файлы отклоняются. Конфигуратор не изменяет работающую систему."
 
 #. type: Plain text
-#: en/minios-configurator.1:93
+#: en/minios-configurator.1:99
 msgid ""
 "Passwords are redacted during review and saved only as encrypted values."
 msgstr ""
 "Пароли скрываются при просмотре и сохраняются только в зашифрованном виде."
 
 #. type: Plain text
-#: en/minios-configurator.1:100
+#: en/minios-configurator.1:106
 msgid ""
 "Persistence parameters perchmode, perchencrypt, and perchsize are not "
 "configuration fields. For a boot request using perchencrypt=luks, the "
@@ -375,23 +395,23 @@ msgstr ""
 "создаёт, не открывает, не изменяет размер и не разблокирует контейнер."
 
 #. type: SH
-#: en/minios-configurator.1:100
+#: en/minios-configurator.1:106
 #, no-wrap
 msgid "AUTHOR"
 msgstr "АВТОР"
 
 #. type: Plain text
-#: en/minios-configurator.1:102
+#: en/minios-configurator.1:108
 msgid "crims0n E<lt>crims0n@minios.devE<gt>"
 msgstr "crims0n E<lt>crims0n@minios.devE<gt>"
 
 #. type: SH
-#: en/minios-configurator.1:102
+#: en/minios-configurator.1:108
 #, no-wrap
 msgid "BUGS"
 msgstr "ОШИБКИ"
 
 #. type: Plain text
-#: en/minios-configurator.1:103
+#: en/minios-configurator.1:109
 msgid "https://github.com/minios-linux/minios-configurator/issues"
 msgstr "https://github.com/minios-linux/minios-configurator/issues"

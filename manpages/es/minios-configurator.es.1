@@ -19,48 +19,50 @@ en \fI/etc/live/config.conf\fP, con validación y autocompletado.
 .PP
 Las categorías son seleccionables directamente; esta aplicación no es un
 asistente. Una barra de acciones fija informa sobre cambios no guardados y
-ofrece las opciones Descartar cambios, Revisar cambios y Guardar
-cambios. Descartar requiere confirmación. La revisión de la salida oculta
-las contraseñas. Los ajustes guardados se aplican mediante live\-config en el
-siguiente arranque.
+proporciona las opciones de \fBDescartar cambios\fP, \fBRevisar cambios\fP y
+\fBGuardar cambios\fP. Descartar requiere confirmación. La salida de la
+revisión oculta contraseñas. Los ajustes guardados se aplican en el
+siguiente arranque: la política de almacenamiento temprano por minios\-boot y
+el resto de la configuración de la sesión por live\-config.
 .PP
 Requiere privilegios administrativos mediante autenticación PolicyKit.
 .SH OPCIONES
-.TP
+.TP  5
 \fB\-h, \-\-help\fP
 Muestra un mensaje breve de uso y sale.
-.TP
+.TP  5
 \fB\-i, \-\-inherit\-cmdline\fP
 Superpone los valores soportados de /proc/cmdline. La ruta alternativa de
 configuración sigue siendo el destino de persistencia.
-.TP
+.TP  5
 \fIconfig\-file\fP
 Utiliza un archivo live\-config alternativo en lugar del predeterminado
 \fI/etc/live/config.conf\fP.
 .SH CONFIGURACIÓN
-.TP
+.TP  5
 \fBUsuario\fP
 Nombre de usuario, nombre completo, grupos suplementarios, contraseñas
 cifradas de usuario y root, y enlace de directorio de usuario respaldado en
 medios o modo bind.
-.TP
+.TP  5
 \fBSistema\fP
 Modo sin root, nombre de host, configuraciones regionales, zona horaria,
 objetivo de arranque y unidades systemd o servicios SysV para habilitar o
 deshabilitar.
-.TP
+.TP  5
 \fBSeguridad\fP
 Perfiles de seguridad y controles editables de sudo, PolicyKit, OpenSSH,
 XRDP, X11, pista de contraseña y políticas de bloqueo de pantalla. Los
 nombres de perfil no se guardan como claves de configuración en tiempo de
 ejecución.
-.TP
+.TP  5
 \fBTeclado\fP
 Modelo, distribuciones, variantes y opciones.
-.TP
+.TP  5
 \fBAvanzado\fP
-Modo de módulos, línea de comandos adicional para live\-config, salida de
-depuración y exportación del registro de arranque.
+Modo módulo, línea de comandos adicional para live\-config, salida de
+depuración, exportación del registro de arranque y políticas independientes
+para el registro del sistema, el archivo APT y la caché del navegador.
 .SH VALORES
 .PP
 \fBDEFAULT_TARGET\fP acepta graphical.target, multi\-user.target y
@@ -71,6 +73,13 @@ normalizan.
 aceptan passwordless, password o disabled. XRDP acepta relaxed, hardened o
 disabled. Los modos de X11 y bloqueo de pantalla aceptan relaxed o
 hardened. Los campos booleanos aceptan true o false.
+.PP
+\fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP y \fBLIVE_BROWSER_CACHE\fP aceptan
+persistente o volátil. El almacenamiento volátil se utiliza solo con una
+sesión perch saludable y duradera, y un initrd compatible. MiniOS Los
+diagnósticos de arranque se conservan por separado. La política del
+navegador cubre las rutas estándar de caché nativas de Linux; no se
+garantiza el funcionamiento en rutas personalizadas o en entornos aislados.
 .SH VALIDACIÓN
 .PP
 La aplicación valida nombres de host y de usuario, configuraciones

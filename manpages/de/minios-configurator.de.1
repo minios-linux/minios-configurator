@@ -18,48 +18,50 @@ typischerweise unter \fI/etc/live/config.conf\fP, mit Validierung und
 automatischer Vervollständigung.
 .PP
 Kategorien sind direkt auswählbar; diese Anwendung ist kein Assistent. Eine
-feststehende Aktionsleiste meldet ungespeicherte Änderungen und bietet
-Aktionen zum Verwerfen, Überprüfen und Speichern der Änderungen. Das
-Verwerfen erfordert eine Bestätigung. Die Überprüfungsausgabe schwärzt
-Passwörter. Gespeicherte Einstellungen werden beim nächsten Start von
-live\-config angewendet.
+feststehende Aktionsleiste zeigt nicht gespeicherte Änderungen an und bietet
+die Aktionen Änderungen verwerfen, Änderungen überprüfen und Änderungen
+speichern. Das Verwerfen von Änderungen erfordert eine Bestätigung. Die
+Überprüfungsausgabe schwärzt Passwörter. Gespeicherte Einstellungen werden
+beim nächsten Systemstart angewendet: Die frühe Speicher\-Policy durch
+minios\-boot und die restlichen Sitzungseinstellungen durch live\-config.
 .PP
 Erfordert administrative Rechte über PolicyKit\-Authentifizierung.
 .SH OPTIONEN
-.TP
+.TP  5
 \fB\-h, \-\-help\fP
 Zeigt eine kurze Hilfe an und beendet das Programm.
-.TP
+.TP  5
 \fB\-i, \-\-inherit\-cmdline\fP
 Übernimmt unterstützte Werte aus /proc/cmdline. Der alternative
 Konfigurationspfad bleibt das Persistenzziel.
-.TP
+.TP  5
 \fIconfig\-file\fP
 Verwendet eine alternative live\-config\-Datei anstelle der Standarddatei
 \fI/etc/live/config.conf\fP.
 .SH KONFIGURATION
-.TP
+.TP  5
 \fBNutzer\fP
 Benutzername, vollständiger Name, zusätzliche Gruppen, verschlüsselte
 Benutzer\- und Root\-Passwörter sowie medienbasierter Benutzerverzeichnis\-Link
 oder Bind\-Modus.
-.TP
+.TP  5
 \fBSystem\fP
 No\-root\-Modus, Hostname, Locale, Zeitzone, Boot\-Ziel sowie zu aktivierende
 oder deaktivierende systemd\-Units oder SysV\-Dienste.
-.TP
+.TP  5
 \fBSicherheit\fP
 Sicherheitsprofile und bearbeitbare Einstellungen für sudo, PolicyKit,
 OpenSSH, XRDP, X11, Passwort\-Hinweis und
 Bildschirm\-Sperrverhalten. Profilnamen werden nicht als
 Laufzeit\-Konfigurationsschlüssel gespeichert.
-.TP
+.TP  5
 \fBTastatur\fP
 Modell, Belegungen, Varianten und Optionen.
-.TP
+.TP  5
 \fBErweitert\fP
-Modulmodus, zusätzliche live\-config\-Befehlszeile, Debug\-Ausgabe und
-Boot\-Log\-Export.
+Modulmodus, zusätzliche live\-config\-Befehlszeile, Debug\-Ausgabe,
+Boot\-Log\-Export sowie unabhängige Richtlinien für Systemprotokoll,
+APT\-Archiv und Browser\-Cache.
 .SH WERTE
 .PP
 \fBDEFAULT_TARGET\fP akzeptiert graphical.target, multi\-user.target und
@@ -70,6 +72,13 @@ normalisiert.
 akzeptieren passwordless, password oder disabled. XRDP akzeptiert relaxed,
 hardened oder disabled. X11\- und Bildschirm\-Sperrmodi akzeptieren relaxed
 oder hardened. Boolesche Felder akzeptieren true oder false.
+.PP
+\fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP und \fBLIVE_BROWSER_CACHE\fP akzeptieren
+persistent oder flüchtig. Flüchtiger Speicher wird nur bei einer
+fehlerfreien, dauerhaften Perch\-Sitzung und einem kompatiblen initrd
+verwendet. MiniOS Boot\-Diagnosen werden separat aufbewahrt. Die
+Browser\-Policy umfasst die standardmäßigen nativen Linux\-Cache\-Pfade;
+benutzerdefinierte und isolierte Pfade sind nicht garantiert.
 .SH VALIDIERUNG
 .PP
 Die Anwendung prüft Host\- und Benutzernamen, installierte UTF\-8\-Locales,

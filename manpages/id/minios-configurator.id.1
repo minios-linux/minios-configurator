@@ -16,48 +16,50 @@ parameter live\-config yang mengendalikan perilaku sistem.
 Membaca dan menulis berkas konfigurasi dalam format live\-config, biasanya di
 \fI/etc/live/config.conf\fP dengan validasi dan pelengkapan otomatis.
 .PP
-Kategori dapat dipilih secara langsung; aplikasi ini bukan wizard. Bilah
-aksi tetap menampilkan perubahan yang belum disimpan dan menyediakan opsi
-Buang perubahan, Tinjau perubahan, dan Simpan perubahan. Pembuangan
-perubahan memerlukan konfirmasi. Hasil tinjauan menyembunyikan
-sandi. Pengaturan yang disimpan akan diterapkan oleh live\-config saat boot
-berikutnya.
+Kategori dapat dipilih secara langsung; aplikasi ini bukan wizard. Sebuah
+bilah aksi tetap menampilkan perubahan yang belum disimpan dan menyediakan
+opsi Buang perubahan, Tinjau perubahan, dan Simpan perubahan. Pembatalan
+perubahan memerlukan konfirmasi.  Keluaran tinjauan akan menyamarkan kata
+sandi. Pengaturan yang disimpan akan diterapkan pada boot berikutnya:
+kebijakan penyimpanan awal oleh minios\-boot dan pengaturan sesi lainnya oleh
+live\-config.
 .PP
 Memerlukan hak administratif melalui autentikasi PolicyKit.
 .SH OPSI
-.TP
+.TP  5
 \fB\-h, \-\-help\fP
 Tampilkan pesan penggunaan singkat dan keluar.
-.TP
+.TP  5
 \fB\-i, \-\-inherit\-cmdline\fP
 Menimpa nilai yang didukung dari /proc/cmdline. Jalur konfigurasi alternatif
 tetap menjadi target persistensi.
-.TP
+.TP  5
 \fIconfig\-file\fP
 Gunakan berkas live\-config alternatif sebagai pengganti
 \fI/etc/live/config.conf\fP default.
 .SH KONFIGURASI
-.TP
+.TP  5
 \fBPengguna\fP
 Nama pengguna, nama lengkap, grup tambahan, sandi pengguna dan root
 terenkripsi, serta mode tautan atau bind direktori pengguna yang didukung
 media.
-.TP
+.TP  5
 \fBSistem\fP
 Mode tanpa root, hostname, locale, zona waktu, target boot, serta unit
 systemd atau layanan SysV yang akan diaktifkan atau dinonaktifkan.
-.TP
+.TP  5
 \fBKeamanan\fP
 Profil keamanan serta kontrol sudo, PolicyKit, OpenSSH, XRDP, X11, petunjuk
 sandi, dan penguncian layar yang dapat diedit. Nama profil tidak disimpan
 sebagai kunci konfigurasi runtime.
-.TP
+.TP  5
 \fBPapan Ketik\fP
 Model, tata letak, varian, dan opsi.
-.TP
+.TP  5
 \fBLanjutan\fP
-Mode modul, baris perintah live\-config tambahan, keluaran debug, dan ekspor
-log boot.
+Mode modul, baris perintah tambahan untuk live\-config, keluaran debug,
+ekspor log boot, serta kebijakan log sistem, arsip APT, dan cache peramban
+yang berdiri sendiri.
 .SH NILAI
 .PP
 \fBDEFAULT_TARGET\fP menerima graphical.target, multi\-user.target, dan
@@ -68,6 +70,13 @@ dinormalisasi.
 menerima passwordless, password, atau disabled. XRDP menerima relaxed,
 hardened, atau disabled. Mode X11 dan penguncian layar menerima relaxed atau
 hardened. Field boolean menerima true atau false.
+.PP
+\fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP, dan \fBLIVE_BROWSER_CACHE\fP menerima
+nilai persistent atau volatile. Penyimpanan volatile hanya digunakan jika
+sesi perch dalam kondisi sehat dan tahan lama serta initrd yang
+kompatibel. MiniOS diagnostik boot disimpan secara terpisah. Kebijakan
+peramban mencakup jalur cache Linux native standar; jalur kustom dan sandbox
+tidak dijamin.
 .SH VALIDASI
 .PP
 Aplikasi memvalidasi nama host dan pengguna, locale UTF\-8 yang terpasang,

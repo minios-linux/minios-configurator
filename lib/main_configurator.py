@@ -29,7 +29,7 @@ from config_state import ConfigState
 from system_utils import (read_available_locales, read_available_services,
                            detect_current_settings, get_available_timezones,
                            is_xrdp_installed,
-                           initrd_crypto_supported, parse_cmdline_params,
+                            initrd_crypto_supported, initrd_storage_supported, parse_cmdline_params,
                            read_perchencrypt, read_perchmode)
 from validation_utils import validate_config, validate_field
 from ui_utils import ICON_WINDOW, ICON_WARNING
@@ -184,6 +184,12 @@ TAB_DEFINITIONS = {
            "See: man 7 live-config (search 'keyboard-variants')")),
     ],
     _('Advanced'): [
+        (_("System log storage"), 'LIVE_LOG_STORAGE', Gtk.ComboBoxText,
+         _("persistent keeps ordinary system logs across boots; volatile keeps the journal and ordinary /var/log files in bounded RAM. MiniOS boot and live-config diagnostics remain persistent. Applies on the next boot with healthy persistence.")),
+        (_("APT download cache"), 'LIVE_APT_CACHE', Gtk.ComboBoxText,
+         _("volatile places downloaded package archives in bounded RAM when sufficient memory and only zRAM swap are available. Large downloads may run out of cache space. Package records and repository lists stay persistent.")),
+        (_("Browser cache"), 'LIVE_BROWSER_CACHE', Gtk.ComboBoxText,
+         _("volatile keeps the standard caches of Firefox, Chromium, Chrome, Edge, Brave, Vivaldi, Opera and Yandex Browser in bounded RAM on the next boot. Profiles and unrelated app caches stay persistent. Custom cache paths and sandboxed builds may need separate configuration.")),
         (_("Module mode"), 'LIVE_MODULE_MODE', Gtk.ComboBoxText,
          _("Choose how system modules are loaded:\n"
            "• 'simple' – load modules as-is.\n"
@@ -213,6 +219,7 @@ NEXT_BOOT_KEYS = {
     'ENABLE_SERVICES', 'DISABLE_SERVICES', 'LIVE_KEYBOARD_MODEL',
     'LIVE_KEYBOARD_LAYOUTS', 'LIVE_KEYBOARD_OPTIONS', 'LIVE_KEYBOARD_VARIANTS',
     'LIVE_MODULE_MODE', 'LIVE_CONFIG_CMDLINE', 'LIVE_CONFIG_DEBUG', 'EXPORT_LOGS',
+    'LIVE_LOG_STORAGE', 'LIVE_APT_CACHE', 'LIVE_BROWSER_CACHE',
 }
 NEW_SESSION_KEYS = {
     'LIVE_USERNAME', 'LIVE_USER_FULLNAME', 'LIVE_USER_DEFAULT_GROUPS',
@@ -279,6 +286,7 @@ class ConfiguratorWindow(Gtk.ApplicationWindow):
         self.current_perchmode = read_perchmode()
         self.current_perchencrypt = read_perchencrypt()
         self.initrd_crypto_available = initrd_crypto_supported()
+        self.initrd_storage_available = initrd_storage_supported()
 
         apply_minios_css(CSS_FILE_PATH)
 
@@ -326,13 +334,17 @@ class ConfiguratorWindow(Gtk.ApplicationWindow):
                 text += '\n\n' + _(
                     'LUKS persistence encryption was requested at boot. Crypto support is provided by the initrd; '
                     'this configurator does not open containers or request passwords.'
-                )
+                 )
             else:
                 text += '\n\n' + _(
                     'LUKS persistence encryption was requested at boot, but this initrd does not advertise the layered crypto capability. '
                     'It cannot be activated until a crypto-capable initrd provides '
                     '/run/initramfs/etc/minios-initramfs-crypt.'
                 )
+        if not self.initrd_storage_available:
+            text += '\n\n' + _(
+                'This initrd does not advertise the cache and log storage policy. Saved storage settings will need an updated MiniOS initrd before they can take effect.'
+            )
         banner = StatusBanner(text, intent='warning', icon=ICON_WARNING)
         banner.label.set_max_width_chars(80)
         for method in ('set_margin_top', 'set_margin_bottom', 'set_margin_start', 'set_margin_end'):
@@ -526,6 +538,9 @@ class ConfiguratorWindow(Gtk.ApplicationWindow):
         combo.set_valign(Gtk.Align.CENTER)
         options_map = {
             'LIVE_MODULE_MODE': ['simple', 'merged'],
+            'LIVE_LOG_STORAGE': ['persistent', 'volatile'],
+            'LIVE_APT_CACHE': ['persistent', 'volatile'],
+            'LIVE_BROWSER_CACHE': ['persistent', 'volatile'],
             'DEFAULT_TARGET': ['graphical.target', 'multi-user.target', 'rescue.target'],
             '_SECURITY_PRESET': list(SECURITY_PROFILE_IDS),
             'LIVE_SUDO_MODE': ['passwordless', 'password', 'disabled'],
@@ -538,6 +553,9 @@ class ConfiguratorWindow(Gtk.ApplicationWindow):
         defaults = {
             'DEFAULT_TARGET': 'graphical.target',
             'LIVE_MODULE_MODE': 'simple',
+            'LIVE_LOG_STORAGE': 'persistent',
+            'LIVE_APT_CACHE': 'persistent',
+            'LIVE_BROWSER_CACHE': 'persistent',
             'LIVE_SUDO_MODE': 'passwordless',
             'LIVE_POLKIT_MODE': 'passwordless',
             'LIVE_XRDP_MODE': 'relaxed',

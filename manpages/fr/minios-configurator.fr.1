@@ -20,46 +20,49 @@ semi\-automatique.
 .PP
 Les catégories sont directement sélectionnables ; cette application n'est
 pas un assistant. Une barre d'action fixe signale les modifications non
-enregistrées et propose Annuler les modifications, Vérifier les
+enregistrées et propose les actions Annuler les modifications, Vérifier les
 modifications et Enregistrer les modifications. L'annulation nécessite une
 confirmation. La vérification masque les mots de passe dans la sortie. Les
-paramètres enregistrés sont appliqués par live\-config au prochain démarrage.
+paramètres enregistrés sont appliqués au prochain démarrage : la politique
+de stockage anticipée par minios\-boot et les autres paramètres de session
+par live\-config.
 .PP
 Nécessite des privilèges administratifs via une authentification PolicyKit.
 .SH OPTIONS
-.TP
+.TP  5
 \fB\-h, \-\-help\fP
 Affiche un bref message d'utilisation et quitte.
-.TP
+.TP  5
 \fB\-i, \-\-inherit\-cmdline\fP
 Superpose les valeurs prises en charge depuis /proc/cmdline. Le chemin de
 configuration alternatif reste la cible de persistance.
-.TP
+.TP  5
 \fIconfig\-file\fP
 Utilise un autre fichier live\-config à la place du fichier par défaut
 \fI/etc/live/config.conf\fP.
 .SH CONFIGURATION
-.TP
+.TP  5
 \fBUtilisateur\fP
 Nom d'utilisateur, nom complet, groupes supplémentaires, mots de passe
 utilisateur et root chiffrés, et lien de répertoire utilisateur sur support
 amovible ou mode bind.
-.TP
+.TP  5
 \fBSystème\fP
 Mode sans root, nom d'hôte, locales, fuseau horaire, cible de démarrage, et
 unités systemd ou services SysV à activer ou désactiver.
-.TP
+.TP  5
 \fBSécurité\fP
 Profils de sécurité et contrôle éditable de sudo, PolicyKit, OpenSSH, XRDP,
 X11, indice de mot de passe et verrouillage d'écran. Les noms de profils ne
 sont pas enregistrés comme clés de configuration en cours d'exécution.
-.TP
+.TP  5
 \fBClavier\fP
 Modèle, dispositions, variantes et options.
-.TP
+.TP  5
 \fBAvancé\fP
-Mode module, ligne de commande live\-config supplémentaire, sortie de
-débogage et export du journal de démarrage.
+Mode module, ligne de commande supplémentaire pour live\-config, sortie de
+débogage, exportation du journal de démarrage, et politiques indépendantes
+pour le journal système, l'archive APT et le cache du navigateur.
 .SH VALEURS
 .PP
 \fBDEFAULT_TARGET\fP accepte graphical.target, multi\-user.target et
@@ -70,6 +73,13 @@ normalisés.
 acceptent passwordless, password ou disabled. XRDP accepte relaxed, hardened
 ou disabled. Les modes X11 et verrouillage d'écran acceptent relaxed ou
 hardened. Les champs booléens acceptent true ou false.
+.PP
+\fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP et \fBLIVE_BROWSER_CACHE\fP acceptent
+les valeurs persistante ou volatile. Le stockage volatile n'est utilisé
+qu'avec une session perch saine et durable ainsi qu'un initrd
+compatible. Les diagnostics de démarrage MiniOS sont conservés
+séparément. La politique du navigateur couvre les chemins de cache Linux
+natifs standards ; les chemins personnalisés et isolés ne sont pas garantis.
 .SH VALIDATION
 .PP
 L'application valide les noms d'hôte et d'utilisateur, les locales UTF\-8

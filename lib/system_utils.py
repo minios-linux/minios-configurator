@@ -19,6 +19,8 @@ from typing import Set, Dict
 # only observes it; initrd composition and LUKS lifecycle remain boot-time work.
 INITRD_CRYPTO_MARKER = '/run/initramfs/etc/minios-initramfs-crypt'
 LUKS_LAYER_CAPABILITY = 'luks-layer-v1'
+INITRD_STORAGE_MARKER = '/run/initramfs/etc/minios-initramfs-storage'
+STORAGE_CAPABILITY = 'perch-storage-v1'
 PERSISTENCE_MODES = frozenset(('native', 'dynfilefs', 'dynblk', 'vmdk', 'raw', 'squashfs'))
 
 try:
@@ -98,6 +100,15 @@ def initrd_crypto_supported(root: str = '/', marker: str = INITRD_CRYPTO_MARKER)
         with open(os.path.join(root, marker.lstrip('/')), encoding='utf-8') as stream:
             return LUKS_LAYER_CAPABILITY in {
                 line.strip() for line in stream if line.strip()}
+    except OSError:
+        return False
+
+
+def initrd_storage_supported(root: str = '/', marker: str = INITRD_STORAGE_MARKER) -> bool:
+    """Require the running initrd to advertise the early storage-policy API."""
+    try:
+        with open(os.path.join(root, marker.lstrip('/')), encoding='utf-8') as stream:
+            return STORAGE_CAPABILITY in {line.strip() for line in stream if line.strip()}
     except OSError:
         return False
 
@@ -274,6 +285,12 @@ CMDLINE_TO_CONFIG_MAP = {
     # Advanced settings
     'live-config.module-mode': 'LIVE_MODULE_MODE',
     'module-mode': 'LIVE_MODULE_MODE',
+    'live-config.log-storage': 'LIVE_LOG_STORAGE',
+    'log-storage': 'LIVE_LOG_STORAGE',
+    'live-config.apt-cache': 'LIVE_APT_CACHE',
+    'apt-cache': 'LIVE_APT_CACHE',
+    'live-config.browser-cache': 'LIVE_BROWSER_CACHE',
+    'browser-cache': 'LIVE_BROWSER_CACHE',
     'live-config.debug': 'LIVE_CONFIG_DEBUG',
     'debug': 'LIVE_CONFIG_DEBUG',
 }

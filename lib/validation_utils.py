@@ -22,6 +22,9 @@ from system_utils import PERSISTENCE_MODES, get_available_timezones, read_availa
 _ = gettext.gettext
 
 ENUM_VALUES = {
+    'LIVE_LOG_STORAGE': {'persistent', 'volatile'},
+    'LIVE_APT_CACHE': {'persistent', 'volatile'},
+    'LIVE_BROWSER_CACHE': {'persistent', 'volatile'},
     'LIVE_SUDO_MODE': {'passwordless', 'password', 'disabled'},
     'LIVE_POLKIT_MODE': {'passwordless', 'password', 'disabled'},
     'LIVE_XRDP_MODE': {'relaxed', 'hardened', 'disabled'},

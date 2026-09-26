@@ -1,4 +1,4 @@
-from system_utils import (initrd_crypto_supported, is_xrdp_installed,
+from system_utils import (initrd_crypto_supported, initrd_storage_supported, is_xrdp_installed,
                           parse_perchencrypt, parse_perchmode)
 
 
@@ -18,6 +18,16 @@ def test_initrd_crypto_capability_requires_marker(tmp_path):
     assert not initrd_crypto_supported(str(tmp_path))
     marker.write_text('luks-layer-v1\n', encoding='utf-8')
     assert initrd_crypto_supported(str(tmp_path))
+
+
+def test_storage_policy_requires_versioned_initrd_marker(tmp_path):
+    assert not initrd_storage_supported(str(tmp_path))
+    marker = tmp_path / 'run/initramfs/etc/minios-initramfs-storage'
+    marker.parent.mkdir(parents=True)
+    marker.write_text('', encoding='utf-8')
+    assert not initrd_storage_supported(str(tmp_path))
+    marker.write_text('perch-storage-v1\n', encoding='utf-8')
+    assert initrd_storage_supported(str(tmp_path))
 
 
 def test_parse_layered_persistence_request_without_performing_crypto_work():

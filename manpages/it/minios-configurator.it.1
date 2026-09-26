@@ -19,45 +19,47 @@ Legge e scrive file di configurazione in formato live\-config, tipicamente in
 Le categorie sono selezionabili direttamente; questa applicazione non è una
 procedura guidata. Una barra delle azioni fissa segnala le modifiche non
 salvate e offre le opzioni Scarta modifiche, Rivedi modifiche e Salva
-modifiche. Lo scarto richiede conferma. L'output di revisione oscura le
-password. Le impostazioni salvate vengono applicate da live\-config al
-prossimo avvio.
+modifiche. Lo scarto delle modifiche richiede conferma. L'output della
+revisione oscura le password. Le impostazioni salvate vengono applicate al
+prossimo avvio: la policy di storage anticipata da minios\-boot e le restanti
+impostazioni di sessione da live\-config.
 .PP
 Richiede privilegi amministrativi tramite autenticazione PolicyKit.
 .SH OPZIONI
-.TP
+.TP  5
 \fB\-h, \-\-help\fP
 Mostra un breve messaggio di utilizzo ed esce.
-.TP
+.TP  5
 \fB\-i, \-\-inherit\-cmdline\fP
 Sovrascrive i valori supportati da /proc/cmdline. Il percorso di
 configurazione alternativo rimane la destinazione per la persistenza.
-.TP
+.TP  5
 \fIconfig\-file\fP
 Utilizza un file live\-config alternativo invece del predefinito
 \fI/etc/live/config.conf\fP.
 .SH CONFIGURAZIONE
-.TP
+.TP  5
 \fBUtente\fP
 Nome utente, nome completo, gruppi supplementari, password utente e root
 cifrate, e collegamento o modalità bind della directory utente su supporto
 rimovibile.
-.TP
+.TP  5
 \fBSistema\fP
 Modalità senza root, hostname, localizzazioni, fuso orario, destinazione di
 avvio e unità systemd o servizi SysV da abilitare o disabilitare.
-.TP
+.TP  5
 \fBSicurezza\fP
 Profili di sicurezza e controlli modificabili per sudo, PolicyKit, OpenSSH,
 XRDP, X11, suggerimento password e blocco schermo. I nomi dei profili non
 vengono salvati come chiavi di configurazione runtime.
-.TP
+.TP  5
 \fBTastiera\fP
 Modello, layout, varianti e opzioni.
-.TP
+.TP  5
 \fBAvanzate\fP
-Modalità modulo, parametri aggiuntivi per la riga di comando live\-config,
-output di debug ed esportazione del log di avvio.
+Modalità modulo, riga di comando aggiuntiva per live\-config, output di
+debug, esportazione del registro di avvio e policy indipendenti per registro
+di sistema, archivio APT e cache del browser.
 .SH VALORI
 .PP
 \fBDEFAULT_TARGET\fP accetta graphical.target, multi\-user.target e
@@ -68,6 +70,13 @@ normalizzati.
 accettano passwordless, password o disabled. XRDP accetta relaxed, hardened
 o disabled. Le modalità X11 e blocco schermo accettano relaxed o hardened. I
 campi booleani accettano true o false.
+.PP
+\fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP e \fBLIVE_BROWSER_CACHE\fP accettano
+persistente o volatile. Lo storage volatile viene utilizzato solo con una
+sessione perch sana e durevole e un initrd compatibile. MiniOS la
+diagnostica di avvio viene conservata separatamente. La policy del browser
+copre i percorsi standard della cache nativa di Linux; i percorsi
+personalizzati e isolati non sono garantiti.
 .SH VALIDAZIONE
 .PP
 L'applicazione valida nomi host e utente, localizzazioni UTF\-8 installate,

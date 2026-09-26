@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: minios-configurator 3.2.1\n"
-"POT-Creation-Date: 2026-09-22 20:55+0300\n"
-"PO-Revision-Date: 2026-09-22 17:58+0000\n"
+"POT-Creation-Date: 2026-09-25 17:56+0300\n"
+"PO-Revision-Date: 2026-09-25 14:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: id\n"
@@ -95,15 +95,17 @@ msgid ""
 "Categories are directly selectable; this application is not a wizard. A "
 "fixed action bar reports unsaved changes and provides Discard changes, "
 "Review changes, and Save changes. Discarding requires confirmation.  Review "
-"output redacts passwords. Saved settings are applied by live-config on the "
-"next boot."
+"output redacts passwords. Saved settings are applied on the next boot: early "
+"storage policy by minios-boot and the remaining session settings by live-"
+"config."
 msgstr ""
-"Kategori dapat dipilih secara langsung; aplikasi ini bukan wizard. Bilah "
-"aksi tetap menampilkan perubahan yang belum disimpan dan menyediakan opsi "
-"Buang perubahan, Tinjau perubahan, dan Simpan perubahan. Pembuangan "
-"perubahan memerlukan konfirmasi. Hasil tinjauan menyembunyikan sandi. "
-"Pengaturan yang disimpan akan diterapkan oleh live-config saat boot "
-"berikutnya."
+"Kategori dapat dipilih secara langsung; aplikasi ini bukan wizard. Sebuah "
+"bilah aksi tetap menampilkan perubahan yang belum disimpan dan menyediakan "
+"opsi Buang perubahan, Tinjau perubahan, dan Simpan perubahan. Pembatalan "
+"perubahan memerlukan konfirmasi.  Keluaran tinjauan akan menyamarkan kata "
+"sandi. Pengaturan yang disimpan akan diterapkan pada boot berikutnya: "
+"kebijakan penyimpanan awal oleh minios-boot dan pengaturan sesi lainnya oleh "
+"live-config."
 
 #. type: Plain text
 #: en/minios-configurator.1:24
@@ -231,11 +233,12 @@ msgstr "B<Lanjutan>"
 #. type: Plain text
 #: en/minios-configurator.1:57
 msgid ""
-"Module mode, additional live-config command line, debug output, and boot-log "
-"export."
+"Module mode, additional live-config command line, debug output, boot-log "
+"export, and independent system-log, APT archive, and browser cache policies."
 msgstr ""
-"Mode modul, baris perintah live-config tambahan, keluaran debug, dan ekspor "
-"log boot."
+"Mode modul, baris perintah tambahan untuk live-config, keluaran debug, "
+"ekspor log boot, serta kebijakan log sistem, arsip APT, dan cache peramban "
+"yang berdiri sendiri."
 
 #. type: SH
 #: en/minios-configurator.1:57
@@ -267,14 +270,29 @@ msgstr ""
 "hardened, atau disabled. Mode X11 dan penguncian layar menerima relaxed atau "
 "hardened. Field boolean menerima true atau false."
 
+#. type: Plain text
+#: en/minios-configurator.1:72
+msgid ""
+"B<LIVE_LOG_STORAGE>, B<LIVE_APT_CACHE>, and B<LIVE_BROWSER_CACHE> accept "
+"persistent or volatile. Volatile storage is used only with a healthy, "
+"durable perch session and a compatible initrd.  MiniOS boot diagnostics are "
+"retained separately. The browser policy covers standard native Linux cache "
+"paths; custom and sandboxed paths are not guaranteed."
+msgstr ""
+"B<LIVE_LOG_STORAGE>, B<LIVE_APT_CACHE>, dan B<LIVE_BROWSER_CACHE> menerima "
+"nilai persistent atau volatile. Penyimpanan volatile hanya digunakan jika "
+"sesi perch dalam kondisi sehat dan tahan lama serta initrd yang kompatibel. "
+"MiniOS diagnostik boot disimpan secara terpisah. Kebijakan peramban mencakup "
+"jalur cache Linux native standar; jalur kustom dan sandbox tidak dijamin."
+
 #. type: SH
-#: en/minios-configurator.1:66
+#: en/minios-configurator.1:72
 #, no-wrap
 msgid "VALIDATION"
 msgstr "VALIDASI"
 
 #. type: Plain text
-#: en/minios-configurator.1:72
+#: en/minios-configurator.1:78
 msgid ""
 "The application validates host and user names, installed UTF-8 locales, "
 "timezones, keyboard values, systemd units and SysV scripts, conflicting "
@@ -289,13 +307,13 @@ msgstr ""
 "media MiniOS yang dapat ditulis."
 
 #. type: SH
-#: en/minios-configurator.1:72
+#: en/minios-configurator.1:78
 #, no-wrap
 msgid "APPLICABILITY"
 msgstr "KEBERLAKUAN"
 
 #. type: Plain text
-#: en/minios-configurator.1:77
+#: en/minios-configurator.1:83
 msgid ""
 "Hostname, locale, timezone, services, keyboard, boot controls, user-media, "
 "and log export apply after reboot. Account creation, passwords, no-root "
@@ -308,39 +326,39 @@ msgstr ""
 "digunakan saat sesi baru dibuat."
 
 #. type: SH
-#: en/minios-configurator.1:77
+#: en/minios-configurator.1:83
 #, no-wrap
 msgid "FILES"
 msgstr "BERKAS"
 
 #. type: Plain text
-#: en/minios-configurator.1:79
+#: en/minios-configurator.1:85
 msgid "I</etc/live/config.conf>"
 msgstr "I</etc/live/config.conf>"
 
 #. type: Plain text
-#: en/minios-configurator.1:81
+#: en/minios-configurator.1:87
 msgid "I</usr/share/applications/minios-configurator.desktop>"
 msgstr "I</usr/share/applications/minios-configurator.desktop>"
 
 #. type: Plain text
-#: en/minios-configurator.1:83
+#: en/minios-configurator.1:89
 msgid "I</usr/share/polkit-1/actions/org.minios.configurator.policy>"
 msgstr "I</usr/share/polkit-1/actions/org.minios.configurator.policy>"
 
 #. type: Plain text
-#: en/minios-configurator.1:85
+#: en/minios-configurator.1:91
 msgid "I</usr/lib/minios-configurator/>"
 msgstr "I</usr/lib/minios-configurator/>"
 
 #. type: SH
-#: en/minios-configurator.1:85
+#: en/minios-configurator.1:91
 #, no-wrap
 msgid "NOTES"
 msgstr "CATATAN"
 
 #. type: Plain text
-#: en/minios-configurator.1:91
+#: en/minios-configurator.1:97
 msgid ""
 "Only explicitly changed fields are saved. Atomic replacement preserves "
 "comments, ordering, unknown keys, ownership, permissions, and extended "
@@ -354,7 +372,7 @@ msgstr ""
 "berjalan."
 
 #. type: Plain text
-#: en/minios-configurator.1:93
+#: en/minios-configurator.1:99
 msgid ""
 "Passwords are redacted during review and saved only as encrypted values."
 msgstr ""
@@ -362,7 +380,7 @@ msgstr ""
 "terenkripsi."
 
 #. type: Plain text
-#: en/minios-configurator.1:100
+#: en/minios-configurator.1:106
 msgid ""
 "Persistence parameters perchmode, perchencrypt, and perchsize are not "
 "configuration fields. For a boot request using perchencrypt=luks, the "
@@ -377,23 +395,23 @@ msgstr ""
 "membuat, membuka, mengubah ukuran, atau membuka kunci kontainer."
 
 #. type: SH
-#: en/minios-configurator.1:100
+#: en/minios-configurator.1:106
 #, no-wrap
 msgid "AUTHOR"
 msgstr "PENULIS"
 
 #. type: Plain text
-#: en/minios-configurator.1:102
+#: en/minios-configurator.1:108
 msgid "crims0n E<lt>crims0n@minios.devE<gt>"
 msgstr "crims0n E<lt>crims0n@minios.devE<gt>"
 
 #. type: SH
-#: en/minios-configurator.1:102
+#: en/minios-configurator.1:108
 #, no-wrap
 msgid "BUGS"
 msgstr "BUG"
 
 #. type: Plain text
-#: en/minios-configurator.1:103
+#: en/minios-configurator.1:109
 msgid "https://github.com/minios-linux/minios-configurator/issues"
 msgstr "https://github.com/minios-linux/minios-configurator/issues"

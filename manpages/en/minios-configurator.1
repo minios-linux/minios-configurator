@@ -17,43 +17,43 @@ with validation and auto-completion.
 Categories are directly selectable; this application is not a wizard. A fixed action
 bar reports unsaved changes and provides Discard changes, Review changes, and Save
 changes. Discarding requires confirmation.
-Review output redacts passwords. Saved settings are applied
-by live-config on the next boot.
+Review output redacts passwords. Saved settings are applied on the next boot:
+early storage policy by minios-boot and the remaining session settings by live-config.
 .PP
 Requires administrative privileges via PolicyKit authentication.
 .SH OPTIONS
-.TP
+.TP 5
 .B -h, --help
 Show a short usage message and exit.
-.TP
+.TP 5
 .B -i, --inherit-cmdline
 Overlay supported values from /proc/cmdline. The alternate configuration path remains
 the persistence target.
-.TP
+.TP 5
 .I config-file
 Use an alternate live-config file instead of the default
 .IR /etc/live/config.conf .
 .SH CONFIGURATION
-.TP
+.TP 5
 .B User
 Username, full name, supplementary groups, encrypted user and root passwords,
 and media-backed user-directory link or bind mode.
-.TP
+.TP 5
 .B System
 No-root mode, hostname, locales, timezone, boot target, and systemd units or
 SysV services to enable or disable.
-.TP
+.TP 5
 .B Security
 Security profiles and editable sudo, PolicyKit, OpenSSH, XRDP, X11, password
 hint, and screen-lock posture controls. Profile names are not saved as runtime
 configuration keys.
-.TP
+.TP 5
 .B Keyboard
 Model, layouts, variants, and options.
-.TP
+.TP 5
 .B Advanced
-Module mode, additional live-config command line, debug output, and boot-log
-export.
+Module mode, additional live-config command line, debug output, boot-log
+export, and independent system-log, APT archive, and browser cache policies.
 .SH VALUES
 .PP
 \fBDEFAULT_TARGET\fR accepts graphical.target, multi-user.target, and
@@ -63,6 +63,12 @@ rescue.target. Short graphical, multi-user, and rescue aliases are normalized.
 passwordless, password, or disabled. XRDP accepts relaxed, hardened, or
 disabled. X11 and screen-lock modes accept relaxed or hardened. Boolean fields
 accept true or false.
+.PP
+\fBLIVE_LOG_STORAGE\fR, \fBLIVE_APT_CACHE\fR, and
+\fBLIVE_BROWSER_CACHE\fR accept persistent or volatile. Volatile storage is
+used only with a healthy, durable perch session and a compatible initrd.
+MiniOS boot diagnostics are retained separately. The browser policy covers
+standard native Linux cache paths; custom and sandboxed paths are not guaranteed.
 .SH VALIDATION
 .PP
 The application validates host and user names, installed UTF-8 locales,

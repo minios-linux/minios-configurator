@@ -19,44 +19,47 @@ Lê e grava arquivos de configuração no formato live\-config, normalmente em
 As categorias são selecionáveis diretamente; este aplicativo não é um
 assistente. Uma barra de ações fixa informa sobre alterações não salvas e
 oferece as opções Descartar alterações, Revisar alterações e Salvar
-alterações. Descartar requer confirmação. A revisão oculta senhas. As
-configurações salvas são aplicadas pelo live\-config no próximo boot.
+alterações. O descarte exige confirmação. A saída de revisão oculta
+senhas. As configurações salvas são aplicadas no próximo boot: a política de
+armazenamento antecipado pelo minios\-boot e as demais configurações de
+sessão pelo live\-config.
 .PP
 Requer privilégios administrativos por autenticação via PolicyKit.
 .SH OPÇÕES
-.TP
+.TP  5
 \fB\-h, \-\-help\fP
 Exibe uma mensagem curta de uso e encerra.
-.TP
+.TP  5
 \fB\-i, \-\-inherit\-cmdline\fP
 Sobrepõe valores suportados de /proc/cmdline. O caminho alternativo de
 configuração permanece como destino de persistência.
-.TP
+.TP  5
 \fIconfig\-file\fP
 Utiliza um arquivo live\-config alternativo em vez do padrão
 \fI/etc/live/config.conf\fP.
 .SH CONFIGURAÇÃO
-.TP
+.TP  5
 \fBUsuário\fP
 Nome de usuário, nome completo, grupos suplementares, senhas de usuário e
 root criptografadas, e modo de link ou bind de diretório de usuário baseado
 em mídia.
-.TP
+.TP  5
 \fBSistema\fP
 Modo sem root, nome do host, localidades, fuso horário, alvo de boot e
 unidades systemd ou serviços SysV para habilitar ou desabilitar.
-.TP
+.TP  5
 \fBSegurança\fP
 Perfis de segurança e controles editáveis para sudo, PolicyKit, OpenSSH,
 XRDP, X11, dica de senha e postura de bloqueio de tela. Os nomes dos perfis
 não são salvos como chaves de configuração em tempo de execução.
-.TP
+.TP  5
 \fBTeclado\fP
 Modelo, layouts, variantes e opções.
-.TP
+.TP  5
 \fBAvançado\fP
 Modo de módulo, linha de comando adicional para live\-config, saída de
-depuração e exportação do log de inicialização.
+depuração, exportação do log de boot e políticas independentes para log do
+sistema, cache do APT e cache do navegador.
 .SH VALORES
 .PP
 \fBDEFAULT_TARGET\fP aceita graphical.target, multi\-user.target e
@@ -66,6 +69,13 @@ rescue.target. Os atalhos gráficos, multi\-user e rescue são normalizados.
 aceitam passwordless, password ou disabled. XRDP aceita relaxed, hardened ou
 disabled. Os modos de X11 e bloqueio de tela aceitam relaxed ou
 hardened. Campos booleanos aceitam true ou false.
+.PP
+\fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP e \fBLIVE_BROWSER_CACHE\fP aceitam
+persistente ou volátil. O armazenamento volátil é utilizado apenas com uma
+sessão perch saudável e durável e um initrd compatível. MiniOS diagnósticos
+de boot são mantidos separadamente. A política do navegador cobre os
+caminhos padrão de cache nativos do Linux; caminhos personalizados e
+isolados não são garantidos.
 .SH VALIDAÇÃO
 .PP
 O aplicativo valida nomes de host e de usuário, localidades UTF\-8

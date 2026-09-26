@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: minios-configurator 3.2.1\n"
-"POT-Creation-Date: 2026-09-22 20:55+0300\n"
-"PO-Revision-Date: 2026-09-22 17:58+0000\n"
+"POT-Creation-Date: 2026-09-25 17:56+0300\n"
+"PO-Revision-Date: 2026-09-25 14:56+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -96,15 +96,17 @@ msgid ""
 "Categories are directly selectable; this application is not a wizard. A "
 "fixed action bar reports unsaved changes and provides Discard changes, "
 "Review changes, and Save changes. Discarding requires confirmation.  Review "
-"output redacts passwords. Saved settings are applied by live-config on the "
-"next boot."
+"output redacts passwords. Saved settings are applied on the next boot: early "
+"storage policy by minios-boot and the remaining session settings by live-"
+"config."
 msgstr ""
 "Le categorie sono selezionabili direttamente; questa applicazione non è una "
 "procedura guidata. Una barra delle azioni fissa segnala le modifiche non "
 "salvate e offre le opzioni Scarta modifiche, Rivedi modifiche e Salva "
-"modifiche. Lo scarto richiede conferma. L'output di revisione oscura le "
-"password. Le impostazioni salvate vengono applicate da live-config al "
-"prossimo avvio."
+"modifiche. Lo scarto delle modifiche richiede conferma. L'output della "
+"revisione oscura le password. Le impostazioni salvate vengono applicate al "
+"prossimo avvio: la policy di storage anticipata da minios-boot e le restanti "
+"impostazioni di sessione da live-config."
 
 #. type: Plain text
 #: en/minios-configurator.1:24
@@ -232,11 +234,12 @@ msgstr "B<Avanzate>"
 #. type: Plain text
 #: en/minios-configurator.1:57
 msgid ""
-"Module mode, additional live-config command line, debug output, and boot-log "
-"export."
+"Module mode, additional live-config command line, debug output, boot-log "
+"export, and independent system-log, APT archive, and browser cache policies."
 msgstr ""
-"Modalità modulo, parametri aggiuntivi per la riga di comando live-config, "
-"output di debug ed esportazione del log di avvio."
+"Modalità modulo, riga di comando aggiuntiva per live-config, output di "
+"debug, esportazione del registro di avvio e policy indipendenti per registro "
+"di sistema, archivio APT e cache del browser."
 
 #. type: SH
 #: en/minios-configurator.1:57
@@ -268,14 +271,30 @@ msgstr ""
 "o disabled. Le modalità X11 e blocco schermo accettano relaxed o hardened. I "
 "campi booleani accettano true o false."
 
+#. type: Plain text
+#: en/minios-configurator.1:72
+msgid ""
+"B<LIVE_LOG_STORAGE>, B<LIVE_APT_CACHE>, and B<LIVE_BROWSER_CACHE> accept "
+"persistent or volatile. Volatile storage is used only with a healthy, "
+"durable perch session and a compatible initrd.  MiniOS boot diagnostics are "
+"retained separately. The browser policy covers standard native Linux cache "
+"paths; custom and sandboxed paths are not guaranteed."
+msgstr ""
+"B<LIVE_LOG_STORAGE>, B<LIVE_APT_CACHE> e B<LIVE_BROWSER_CACHE> accettano "
+"persistente o volatile. Lo storage volatile viene utilizzato solo con una "
+"sessione perch sana e durevole e un initrd compatibile. MiniOS la "
+"diagnostica di avvio viene conservata separatamente. La policy del browser "
+"copre i percorsi standard della cache nativa di Linux; i percorsi "
+"personalizzati e isolati non sono garantiti."
+
 #. type: SH
-#: en/minios-configurator.1:66
+#: en/minios-configurator.1:72
 #, no-wrap
 msgid "VALIDATION"
 msgstr "VALIDAZIONE"
 
 #. type: Plain text
-#: en/minios-configurator.1:72
+#: en/minios-configurator.1:78
 msgid ""
 "The application validates host and user names, installed UTF-8 locales, "
 "timezones, keyboard values, systemd units and SysV scripts, conflicting "
@@ -290,13 +309,13 @@ msgstr ""
 "percorso sicuro all'interno di supporti scrivibili MiniOS."
 
 #. type: SH
-#: en/minios-configurator.1:72
+#: en/minios-configurator.1:78
 #, no-wrap
 msgid "APPLICABILITY"
 msgstr "APPLICABILITÀ"
 
 #. type: Plain text
-#: en/minios-configurator.1:77
+#: en/minios-configurator.1:83
 msgid ""
 "Hostname, locale, timezone, services, keyboard, boot controls, user-media, "
 "and log export apply after reboot. Account creation, passwords, no-root "
@@ -309,39 +328,39 @@ msgstr ""
 "impostazioni una tantum utilizzate solo alla creazione di una nuova sessione."
 
 #. type: SH
-#: en/minios-configurator.1:77
+#: en/minios-configurator.1:83
 #, no-wrap
 msgid "FILES"
 msgstr "FILE"
 
 #. type: Plain text
-#: en/minios-configurator.1:79
+#: en/minios-configurator.1:85
 msgid "I</etc/live/config.conf>"
 msgstr "I</etc/live/config.conf>"
 
 #. type: Plain text
-#: en/minios-configurator.1:81
+#: en/minios-configurator.1:87
 msgid "I</usr/share/applications/minios-configurator.desktop>"
 msgstr "I</usr/share/applications/minios-configurator.desktop>"
 
 #. type: Plain text
-#: en/minios-configurator.1:83
+#: en/minios-configurator.1:89
 msgid "I</usr/share/polkit-1/actions/org.minios.configurator.policy>"
 msgstr "I</usr/share/polkit-1/actions/org.minios.configurator.policy>"
 
 #. type: Plain text
-#: en/minios-configurator.1:85
+#: en/minios-configurator.1:91
 msgid "I</usr/lib/minios-configurator/>"
 msgstr "I</usr/lib/minios-configurator/>"
 
 #. type: SH
-#: en/minios-configurator.1:85
+#: en/minios-configurator.1:91
 #, no-wrap
 msgid "NOTES"
 msgstr "NOTE"
 
 #. type: Plain text
-#: en/minios-configurator.1:91
+#: en/minios-configurator.1:97
 msgid ""
 "Only explicitly changed fields are saved. Atomic replacement preserves "
 "comments, ordering, unknown keys, ownership, permissions, and extended "
@@ -355,7 +374,7 @@ msgstr ""
 "il sistema in esecuzione."
 
 #. type: Plain text
-#: en/minios-configurator.1:93
+#: en/minios-configurator.1:99
 msgid ""
 "Passwords are redacted during review and saved only as encrypted values."
 msgstr ""
@@ -363,7 +382,7 @@ msgstr ""
 "cifrati."
 
 #. type: Plain text
-#: en/minios-configurator.1:100
+#: en/minios-configurator.1:106
 msgid ""
 "Persistence parameters perchmode, perchencrypt, and perchsize are not "
 "configuration fields. For a boot request using perchencrypt=luks, the "
@@ -378,23 +397,23 @@ msgstr ""
 "initramfs-crypt>; non crea, apre, ridimensiona né sblocca mai un contenitore."
 
 #. type: SH
-#: en/minios-configurator.1:100
+#: en/minios-configurator.1:106
 #, no-wrap
 msgid "AUTHOR"
 msgstr "AUTORE"
 
 #. type: Plain text
-#: en/minios-configurator.1:102
+#: en/minios-configurator.1:108
 msgid "crims0n E<lt>crims0n@minios.devE<gt>"
 msgstr "crims0n E<lt>crims0n@minios.devE<gt>"
 
 #. type: SH
-#: en/minios-configurator.1:102
+#: en/minios-configurator.1:108
 #, no-wrap
 msgid "BUGS"
 msgstr "SEGNALAZIONE BUG"
 
 #. type: Plain text
-#: en/minios-configurator.1:103
+#: en/minios-configurator.1:109
 msgid "https://github.com/minios-linux/minios-configurator/issues"
 msgstr "https://github.com/minios-linux/minios-configurator/issues"

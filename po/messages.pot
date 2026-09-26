@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: minios-configurator 3.2.1\n"
+"Project-Id-Version: minios-configurator 3.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-17 21:18+0300\n"
+"POT-Creation-Date: 2026-09-25 18:02+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -388,10 +388,34 @@ msgid "Advanced"
 msgstr ""
 
 #: lib/main_configurator.py:187
-msgid "Module mode"
+msgid "System log storage"
 msgstr ""
 
 #: lib/main_configurator.py:188
+msgid "persistent keeps ordinary system logs across boots; volatile keeps the journal and ordinary /var/log files in bounded RAM. MiniOS boot and live-config diagnostics remain persistent. Applies on the next boot with healthy persistence."
+msgstr ""
+
+#: lib/main_configurator.py:189
+msgid "APT download cache"
+msgstr ""
+
+#: lib/main_configurator.py:190
+msgid "volatile places downloaded package archives in bounded RAM when sufficient memory and only zRAM swap are available. Large downloads may run out of cache space. Package records and repository lists stay persistent."
+msgstr ""
+
+#: lib/main_configurator.py:191
+msgid "Browser cache"
+msgstr ""
+
+#: lib/main_configurator.py:192
+msgid "volatile keeps the standard caches of Firefox, Chromium, Chrome, Edge, Brave, Vivaldi, Opera and Yandex Browser in bounded RAM on the next boot. Profiles and unrelated app caches stay persistent. Custom cache paths and sandboxed builds may need separate configuration."
+msgstr ""
+
+#: lib/main_configurator.py:193
+msgid "Module mode"
+msgstr ""
+
+#: lib/main_configurator.py:194
 msgid ""
 "Choose how system modules are loaded:\n"
 "• 'simple' – load modules as-is.\n"
@@ -401,11 +425,11 @@ msgid ""
 "See: man 7 live-config (search 'module-mode')"
 msgstr ""
 
-#: lib/main_configurator.py:193
+#: lib/main_configurator.py:199
 msgid "live-config command line"
 msgstr ""
 
-#: lib/main_configurator.py:194
+#: lib/main_configurator.py:200
 msgid ""
 "Additional boot parameters for live-config (separated by spaces).\n"
 "\n"
@@ -415,11 +439,11 @@ msgid ""
 "See: man 7 live-config (search 'cmdline')"
 msgstr ""
 
-#: lib/main_configurator.py:198
+#: lib/main_configurator.py:204
 msgid "Debug mode"
 msgstr ""
 
-#: lib/main_configurator.py:199
+#: lib/main_configurator.py:205
 msgid ""
 "Activate to enable detailed debug output during boot.\n"
 "\n"
@@ -428,11 +452,11 @@ msgid ""
 "See: man 7 live-config (search 'debug')"
 msgstr ""
 
-#: lib/main_configurator.py:202
+#: lib/main_configurator.py:208
 msgid "Export logs to flash drive"
 msgstr ""
 
-#: lib/main_configurator.py:203
+#: lib/main_configurator.py:209
 msgid ""
 "If enabled, MiniOS and live-config logs are copied to the writable MiniOS drive during every boot.\n"
 "\n"
@@ -442,214 +466,218 @@ msgid ""
 "See: https://github.com/minios-linux/minios-live/wiki"
 msgstr ""
 
-#: lib/main_configurator.py:237 lib/main_configurator.py:296
+#: lib/main_configurator.py:244 lib/main_configurator.py:304
 #: share/applications/minios-configurator.desktop:4
 msgid "MiniOS Configurator"
 msgstr ""
 
-#: lib/main_configurator.py:322
+#: lib/main_configurator.py:330
 msgid "If you are unsure about a field, do not change it. Incorrect settings may prevent the system from booting."
 msgstr ""
 
-#: lib/main_configurator.py:327
+#: lib/main_configurator.py:335
 msgid "LUKS persistence encryption was requested at boot. Crypto support is provided by the initrd; this configurator does not open containers or request passwords."
 msgstr ""
 
-#: lib/main_configurator.py:332
+#: lib/main_configurator.py:340
 msgid "LUKS persistence encryption was requested at boot, but this initrd does not advertise the layered crypto capability. It cannot be activated until a crypto-capable initrd provides /run/initramfs/etc/minios-initramfs-crypt."
 msgstr ""
 
-#: lib/main_configurator.py:385
+#: lib/main_configurator.py:346
+msgid "This initrd does not advertise the cache and log storage policy. Saved storage settings will need an updated MiniOS initrd before they can take effect."
+msgstr ""
+
+#: lib/main_configurator.py:397
 msgid "Detect current hostname, locale, timezone, and boot target."
 msgstr ""
 
-#: lib/main_configurator.py:386
+#: lib/main_configurator.py:398
 msgid "Detect current system settings"
 msgstr ""
 
-#: lib/main_configurator.py:388
+#: lib/main_configurator.py:400
 msgid "Detect the keyboard settings used by the current session."
 msgstr ""
 
-#: lib/main_configurator.py:389
+#: lib/main_configurator.py:401
 msgid "Detect current keyboard"
 msgstr ""
 
-#: lib/main_configurator.py:417
+#: lib/main_configurator.py:429
 msgid "Preset only; individual settings are saved"
 msgstr ""
 
-#: lib/main_configurator.py:420
+#: lib/main_configurator.py:432
 msgid "Applies after reboot"
 msgstr ""
 
-#: lib/main_configurator.py:421
+#: lib/main_configurator.py:433
 msgid "Only when creating a new session"
 msgstr ""
 
-#: lib/main_configurator.py:457
+#: lib/main_configurator.py:469
 msgid "Show password"
 msgstr ""
 
-#: lib/main_configurator.py:458
+#: lib/main_configurator.py:470
 msgid "Hide password"
 msgstr ""
 
-#: lib/main_configurator.py:476 lib/main_configurator.py:479
-#: lib/main_configurator.py:480
+#: lib/main_configurator.py:488 lib/main_configurator.py:491
+#: lib/main_configurator.py:492
 msgid "Automatic"
 msgstr ""
 
-#: lib/main_configurator.py:477 lib/main_configurator.py:478
+#: lib/main_configurator.py:489 lib/main_configurator.py:490
 msgid "Use system default"
 msgstr ""
 
-#: lib/main_configurator.py:481 lib/main_configurator.py:482
-#: lib/main_configurator.py:483 lib/main_configurator.py:484
-#: lib/main_configurator.py:485
+#: lib/main_configurator.py:493 lib/main_configurator.py:494
+#: lib/main_configurator.py:495 lib/main_configurator.py:496
+#: lib/main_configurator.py:497
 msgid "None"
 msgstr ""
 
-#: lib/main_configurator.py:507
+#: lib/main_configurator.py:519
 msgid "Enabled"
 msgstr ""
 
-#: lib/main_configurator.py:508
+#: lib/main_configurator.py:520
 msgid "Disabled"
 msgstr ""
 
-#: lib/main_configurator.py:548
+#: lib/main_configurator.py:566
 msgid "Custom"
 msgstr ""
 
-#: lib/main_configurator.py:573
+#: lib/main_configurator.py:591
 msgid "XRDP is not installed. This setting will be saved and used if XRDP is installed later."
 msgstr ""
 
-#: lib/main_configurator.py:603
+#: lib/main_configurator.py:621
 msgid "Discard changes…"
 msgstr ""
 
-#: lib/main_configurator.py:606 lib/main_configurator.py:963
+#: lib/main_configurator.py:624 lib/main_configurator.py:981
 msgid "Review changes"
 msgstr ""
 
-#: lib/main_configurator.py:609
+#: lib/main_configurator.py:627
 msgid "Save changes"
 msgstr ""
 
-#: lib/main_configurator.py:708
+#: lib/main_configurator.py:726
 msgid "This value is not valid."
 msgstr ""
 
-#: lib/main_configurator.py:724
+#: lib/main_configurator.py:742
 msgid "No unsaved changes"
 msgstr ""
 
-#: lib/main_configurator.py:726
+#: lib/main_configurator.py:744
 msgid "1 unsaved change"
 msgstr ""
 
-#: lib/main_configurator.py:728
+#: lib/main_configurator.py:746
 #, python-brace-format
 msgid "{count} unsaved changes"
 msgstr ""
 
-#: lib/main_configurator.py:829
+#: lib/main_configurator.py:847
 msgid "Detecting current system settings..."
 msgstr ""
 
-#: lib/main_configurator.py:855
+#: lib/main_configurator.py:873
 msgid "Automatic detection failed: {}"
 msgstr ""
 
-#: lib/main_configurator.py:867
+#: lib/main_configurator.py:885
 msgid "No system settings could be detected."
 msgstr ""
 
-#: lib/main_configurator.py:871
+#: lib/main_configurator.py:889
 msgid "1 setting updated. Changed fields are highlighted."
 msgstr ""
 
-#: lib/main_configurator.py:873
+#: lib/main_configurator.py:891
 #, python-brace-format
 msgid "{count} settings updated. Changed fields are highlighted."
 msgstr ""
 
-#: lib/main_configurator.py:877
+#: lib/main_configurator.py:895
 msgid "Detected settings already match the values shown."
 msgstr ""
 
-#: lib/main_configurator.py:885
+#: lib/main_configurator.py:903
 msgid "Fix invalid fields before saving changes."
 msgstr ""
 
-#: lib/main_configurator.py:916
+#: lib/main_configurator.py:934
 msgid "Settings could not be saved: {}"
 msgstr ""
 
-#: lib/main_configurator.py:919
+#: lib/main_configurator.py:937
 msgid "Settings saved. They will be used on the next boot."
 msgstr ""
 
-#: lib/main_configurator.py:931
+#: lib/main_configurator.py:949
 msgid "Discard all unsaved changes?"
 msgstr ""
 
-#: lib/main_configurator.py:932
+#: lib/main_configurator.py:950
 msgid "The form will return to the currently saved settings."
 msgstr ""
 
-#: lib/main_configurator.py:933
+#: lib/main_configurator.py:951
 msgid "Discard"
 msgstr ""
 
-#: lib/main_configurator.py:964
+#: lib/main_configurator.py:982
 msgid "Close"
 msgstr ""
 
-#: lib/main_configurator.py:975
+#: lib/main_configurator.py:993
 msgid "1 setting will change"
 msgstr ""
 
-#: lib/main_configurator.py:977
+#: lib/main_configurator.py:995
 #, python-brace-format
 msgid "{count} settings will change"
 msgstr ""
 
-#: lib/main_configurator.py:981
+#: lib/main_configurator.py:999
 msgid "Review the current and new values before saving. Empty values use the MiniOS default."
 msgstr ""
 
-#: lib/main_configurator.py:1007 lib/main_configurator.py:1008
+#: lib/main_configurator.py:1025 lib/main_configurator.py:1026
 msgid "Not set (use default)"
 msgstr ""
 
-#: lib/main_configurator.py:1053
+#: lib/main_configurator.py:1071
 msgid "A graphical tool for configuring MiniOS settings"
 msgstr ""
 
-#: lib/main_configurator.py:1059
+#: lib/main_configurator.py:1077
 msgid "Path to config file (default: /etc/live/config.conf)"
 msgstr ""
 
-#: lib/main_configurator.py:1064
+#: lib/main_configurator.py:1082
 msgid "Inherit configuration parameters from kernel command line (/proc/cmdline)"
 msgstr ""
 
-#: lib/validation_utils.py:71
+#: lib/validation_utils.py:74
 msgid "A service cannot be both enabled and disabled: {}"
 msgstr ""
 
-#: lib/validation_utils.py:75
+#: lib/validation_utils.py:78
 msgid "Choose either linked or bind-mounted user directories, not both."
 msgstr ""
 
-#: lib/validation_utils.py:80
+#: lib/validation_utils.py:83
 msgid "Enter a safe path inside the MiniOS drive, for example /minios/userdata."
 msgstr ""
 
-#: lib/validation_utils.py:82
+#: lib/validation_utils.py:85
 msgid "SSH root login cannot be enabled while no-root mode is enabled."
 msgstr ""
 
