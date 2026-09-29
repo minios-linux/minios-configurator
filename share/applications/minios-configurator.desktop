@@ -31,6 +31,6 @@ Keywords[de]=konfigurieren;Einstellungen;
 Exec=/usr/bin/minios-configurator
 Icon=preferences-system
 Terminal=false
-Categories=GTK;System;
+Categories=GTK;System;X-MiniOS;
 NotShowIn=KDE;
 X-Ayatana-Appmenu-Show-Stubs=False

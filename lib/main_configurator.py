@@ -552,7 +552,7 @@ class ConfiguratorWindow(Gtk.ApplicationWindow):
         options = options_map.get(key, ['graphical.target', 'multi-user.target', 'rescue.target'])
         defaults = {
             'DEFAULT_TARGET': 'graphical.target',
-            'LIVE_MODULE_MODE': 'simple',
+            'LIVE_MODULE_MODE': 'merged',
             'LIVE_LOG_STORAGE': 'persistent',
             'LIVE_APT_CACHE': 'persistent',
             'LIVE_BROWSER_CACHE': 'persistent',
