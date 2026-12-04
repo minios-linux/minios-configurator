@@ -70,6 +70,13 @@ aceitam passwordless, password ou disabled. XRDP aceita relaxed, hardened ou
 disabled. Os modos de X11 e bloqueio de tela aceitam relaxed ou
 hardened. Campos booleanos aceitam true ou false.
 .PP
+Para módulos legados, simple usa o arquivo de status dpkg inteiro visível no
+sistema em execução, enquanto merged reconcilia os registros de pacotes
+desses módulos. O modo merged também mescla os registros de usuários e
+grupos e atualiza os caches. Ambos os modos reconstroem um arquivo de status
+dpkg completo a partir de módulos que armazenam os registros de pacotes
+separadamente.
+.PP
 \fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP e \fBLIVE_BROWSER_CACHE\fP aceitam
 persistente ou volátil. O armazenamento volátil é utilizado apenas com uma
 sessão perch saudável e durável e um initrd compatível. MiniOS diagnósticos

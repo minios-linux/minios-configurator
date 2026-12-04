@@ -6,8 +6,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: minios-configurator 3.3.2\n"
-"POT-Creation-Date: 2026-09-25 17:56+0300\n"
+"Project-Id-Version: minios-configurator 3.3.3\n"
+"POT-Creation-Date: 2026-12-04 13:27+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -239,6 +239,16 @@ msgstr ""
 #. type: Plain text
 #: en/minios-configurator.1:72
 msgid ""
+"For legacy modules, simple uses the whole dpkg status file visible in the "
+"live system, while merged reconciles package records from those modules. The "
+"merged mode also merges user and group records and updates caches. Both "
+"modes reconstruct a complete dpkg status file from modules that store "
+"package records separately."
+msgstr ""
+
+#. type: Plain text
+#: en/minios-configurator.1:78
+msgid ""
 "B<LIVE_LOG_STORAGE>, B<LIVE_APT_CACHE>, and B<LIVE_BROWSER_CACHE> accept "
 "persistent or volatile. Volatile storage is used only with a healthy, "
 "durable perch session and a compatible initrd.  MiniOS boot diagnostics are "
@@ -247,13 +257,13 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: en/minios-configurator.1:72
+#: en/minios-configurator.1:78
 #, no-wrap
 msgid "VALIDATION"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:78
+#: en/minios-configurator.1:84
 msgid ""
 "The application validates host and user names, installed UTF-8 locales, "
 "timezones, keyboard values, systemd units and SysV scripts, conflicting "
@@ -263,13 +273,13 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: en/minios-configurator.1:78
+#: en/minios-configurator.1:84
 #, no-wrap
 msgid "APPLICABILITY"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:83
+#: en/minios-configurator.1:89
 msgid ""
 "Hostname, locale, timezone, services, keyboard, boot controls, user-media, "
 "and log export apply after reboot. Account creation, passwords, no-root "
@@ -278,39 +288,39 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: en/minios-configurator.1:83
+#: en/minios-configurator.1:89
 #, no-wrap
 msgid "FILES"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:85
+#: en/minios-configurator.1:91
 msgid "I</etc/live/config.conf>"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:87
+#: en/minios-configurator.1:93
 msgid "I</usr/share/applications/minios-configurator.desktop>"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:89
+#: en/minios-configurator.1:95
 msgid "I</usr/share/polkit-1/actions/org.minios.configurator.policy>"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:91
+#: en/minios-configurator.1:97
 msgid "I</usr/lib/minios-configurator/>"
 msgstr ""
 
 #. type: SH
-#: en/minios-configurator.1:91
+#: en/minios-configurator.1:97
 #, no-wrap
 msgid "NOTES"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:97
+#: en/minios-configurator.1:103
 msgid ""
 "Only explicitly changed fields are saved. Atomic replacement preserves "
 "comments, ordering, unknown keys, ownership, permissions, and extended "
@@ -319,13 +329,13 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:99
+#: en/minios-configurator.1:105
 msgid ""
 "Passwords are redacted during review and saved only as encrypted values."
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:106
+#: en/minios-configurator.1:112
 msgid ""
 "Persistence parameters perchmode, perchencrypt, and perchsize are not "
 "configuration fields. For a boot request using perchencrypt=luks, the "
@@ -335,23 +345,23 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: en/minios-configurator.1:106
+#: en/minios-configurator.1:112
 #, no-wrap
 msgid "AUTHOR"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:108
+#: en/minios-configurator.1:114
 msgid "crims0n E<lt>crims0n@minios.devE<gt>"
 msgstr ""
 
 #. type: SH
-#: en/minios-configurator.1:108
+#: en/minios-configurator.1:114
 #, no-wrap
 msgid "BUGS"
 msgstr ""
 
 #. type: Plain text
-#: en/minios-configurator.1:109
+#: en/minios-configurator.1:115
 msgid "https://github.com/minios-linux/minios-configurator/issues"
 msgstr ""

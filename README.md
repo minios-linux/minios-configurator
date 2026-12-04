@@ -40,7 +40,7 @@ Security profiles fill the concrete security controls. The profile name is not w
 Supported mode values include:
 
 - `DEFAULT_TARGET`: `graphical.target`, `multi-user.target`, `rescue.target`
-- `LIVE_MODULE_MODE`: `simple`, `merged`
+- `LIVE_MODULE_MODE`: `simple` uses the whole dpkg status file visible in the live system for legacy modules. `merged` reconciles package records from legacy modules, merges user and group records, and updates caches. Both modes reconstruct a complete dpkg status file from modules that store package records separately.
 - `LIVE_SUDO_MODE`, `LIVE_POLKIT_MODE`: `passwordless`, `password`, `disabled`
 - `LIVE_XRDP_MODE`: `relaxed`, `hardened`, `disabled`
 - `LIVE_X11_MODE`, `LIVE_LOCKSCREEN_MODE`: `relaxed`, `hardened`

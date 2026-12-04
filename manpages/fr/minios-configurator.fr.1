@@ -74,6 +74,14 @@ acceptent passwordless, password ou disabled. XRDP accepte relaxed, hardened
 ou disabled. Les modes X11 et verrouillage d'écran acceptent relaxed ou
 hardened. Les champs booléens acceptent true ou false.
 .PP
+Pour les modules hérités, simple utilise l’intégralité du fichier d’état
+dpkg visible dans le système en cours d’exécution, tandis que merged
+réconcilie les enregistrements de paquets provenant de ces modules. Le mode
+merged fusionne également les enregistrements d’utilisateurs et de groupes
+et met à jour les caches. Les deux modes reconstruisent un fichier d’état
+dpkg complet à partir des modules qui stockent les enregistrements de
+paquets séparément.
+.PP
 \fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP et \fBLIVE_BROWSER_CACHE\fP acceptent
 les valeurs persistante ou volatile. Le stockage volatile n'est utilisé
 qu'avec une session perch saine et durable ainsi qu'un initrd

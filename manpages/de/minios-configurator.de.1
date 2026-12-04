@@ -73,6 +73,13 @@ akzeptieren passwordless, password oder disabled. XRDP akzeptiert relaxed,
 hardened oder disabled. X11\- und Bildschirm\-Sperrmodi akzeptieren relaxed
 oder hardened. Boolesche Felder akzeptieren true oder false.
 .PP
+Bei Legacy\-Modulen verwendet simple die gesamte dpkg\-Statusdatei, die im
+Live\-System sichtbar ist, während merged Paketdatensätze aus diesen Modulen
+abgleicht. Der Modus merged führt außerdem Benutzer\- und Gruppendatensätze
+zusammen und aktualisiert Caches. Beide Modi rekonstruieren eine
+vollständige dpkg\-Statusdatei aus Modulen, in denen Paketdatensätze separat
+gespeichert sind.
+.PP
 \fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP und \fBLIVE_BROWSER_CACHE\fP akzeptieren
 persistent oder flüchtig. Flüchtiger Speicher wird nur bei einer
 fehlerfreien, dauerhaften Perch\-Sitzung und einem kompatiblen initrd

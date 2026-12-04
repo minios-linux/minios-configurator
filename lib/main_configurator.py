@@ -191,10 +191,10 @@ TAB_DEFINITIONS = {
         (_("Browser cache"), 'LIVE_BROWSER_CACHE', Gtk.ComboBoxText,
          _("volatile keeps the standard caches of Firefox, Chromium, Chrome, Edge, Brave, Vivaldi, Opera and Yandex Browser in bounded RAM on the next boot. Profiles and unrelated app caches stay persistent. Custom cache paths and sandboxed builds may need separate configuration.")),
         (_("Module mode"), 'LIVE_MODULE_MODE', Gtk.ComboBoxText,
-         _("Choose how system modules are loaded:\n"
-           "• 'simple' – load modules as-is.\n"
-           "• 'merged' – consolidates dpkg databases, passwd, shadow, and groups; updates caches.\n\n"
-           "Usually not required unless modules are built independently.\n"
+         _("• 'simple' – uses the whole dpkg status file visible in the live system for legacy modules.\n"
+           "• 'merged' – reconciles package records from legacy modules, "
+           "merges user and group records, and updates caches.\n\n"
+           "Both modes reconstruct a complete dpkg status file from modules that store package records separately.\n\n"
            "See: man 7 live-config (search 'module-mode')")),
         (_("live-config command line"), 'LIVE_CONFIG_CMDLINE', Gtk.Entry,
          _("Additional boot parameters for live-config (separated by spaces).\n\n"

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: minios-configurator 3.3.2\n"
+"Project-Id-Version: minios-configurator 3.3.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-25 18:02+0300\n"
+"POT-Creation-Date: 2026-12-04 13:27+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -417,11 +417,11 @@ msgstr ""
 
 #: lib/main_configurator.py:194
 msgid ""
-"Choose how system modules are loaded:\n"
-"• 'simple' – load modules as-is.\n"
-"• 'merged' – consolidates dpkg databases, passwd, shadow, and groups; updates caches.\n"
+"• 'simple' – uses the whole dpkg status file visible in the live system for legacy modules.\n"
+"• 'merged' – reconciles package records from legacy modules, merges user and group records, and updates caches.\n"
 "\n"
-"Usually not required unless modules are built independently.\n"
+"Both modes reconstruct a complete dpkg status file from modules that store package records separately.\n"
+"\n"
 "See: man 7 live-config (search 'module-mode')"
 msgstr ""
 

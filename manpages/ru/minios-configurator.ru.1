@@ -69,6 +69,12 @@ rescue.target. Краткие алиасы graphical, multi\-user и rescue но
 relaxed, hardened или disabled. X11 и режимы блокировки экрана поддерживают
 relaxed или hardened. Булевы поля принимают true или false.
 .PP
+Для устаревших модулей simple использует весь файл состояния dpkg, видимый в
+работающей системе, а merged согласует записи пакетов из этих модулей. Режим
+merged также объединяет записи пользователей и групп и обновляет кэши. Оба
+режима восстанавливают полный файл состояния dpkg из модулей, в которых
+записи пакетов хранятся отдельно.
+.PP
 \fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP и \fBLIVE_BROWSER_CACHE\fP принимают
 значения persistent или volatile. Volatile\-хранилище используется только при
 исправной и надёжной сессии perch и совместимом initrd. MiniOS

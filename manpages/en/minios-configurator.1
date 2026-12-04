@@ -64,6 +64,12 @@ passwordless, password, or disabled. XRDP accepts relaxed, hardened, or
 disabled. X11 and screen-lock modes accept relaxed or hardened. Boolean fields
 accept true or false.
 .PP
+For legacy modules, simple uses the whole dpkg status file visible in the live
+system, while merged reconciles package records from those modules. The merged
+mode also merges user and group records and updates caches. Both modes
+reconstruct a complete dpkg status file from modules that store package records
+separately.
+.PP
 \fBLIVE_LOG_STORAGE\fR, \fBLIVE_APT_CACHE\fR, and
 \fBLIVE_BROWSER_CACHE\fR accept persistent or volatile. Volatile storage is
 used only with a healthy, durable perch session and a compatible initrd.

@@ -71,6 +71,12 @@ menerima passwordless, password, atau disabled. XRDP menerima relaxed,
 hardened, atau disabled. Mode X11 dan penguncian layar menerima relaxed atau
 hardened. Field boolean menerima true atau false.
 .PP
+Untuk modul lama, simple menggunakan seluruh berkas status dpkg yang
+terlihat di sistem aktif, sedangkan merged merekonsiliasi catatan paket dari
+modul\-modul tersebut. Mode merged juga menggabungkan catatan pengguna dan
+grup serta memperbarui cache. Kedua mode merekonstruksi berkas status dpkg
+lengkap dari modul\-modul yang menyimpan catatan paket secara terpisah.
+.PP
 \fBLIVE_LOG_STORAGE\fP, \fBLIVE_APT_CACHE\fP, dan \fBLIVE_BROWSER_CACHE\fP menerima
 nilai persistent atau volatile. Penyimpanan volatile hanya digunakan jika
 sesi perch dalam kondisi sehat dan tahan lama serta initrd yang
